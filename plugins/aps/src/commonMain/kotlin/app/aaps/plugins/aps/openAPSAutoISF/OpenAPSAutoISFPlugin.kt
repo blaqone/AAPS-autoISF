@@ -42,7 +42,6 @@ import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.interfaces.utils.HardLimits
 import app.aaps.core.interfaces.utils.MidnightTime
 import app.aaps.core.interfaces.utils.Round
-import app.aaps.core.utils.MidnightUtils
 import app.aaps.core.data.model.SC
 import app.aaps.core.interfaces.automation.AutomationStateInterface
 import app.aaps.core.keys.BooleanKey
