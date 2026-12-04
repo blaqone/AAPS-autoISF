@@ -36,20 +36,20 @@ diabetic ketoacidosis, loss of consciousness or death.**
 This fork brings **AutoISF 3.2.1** to **AndroidAPS 4** and adds features for CGM sensors
 that send a value every minute (for example Libre 3 through Juggluco).
 
-- This dev version is based on **AndroidAPS 4.0.1** (the normal version is still on 4.0.0), and on JetFoxy's branch `autoisf-3.2.1` – many thanks to JetFoxy!
+- Based on **AndroidAPS 4.0.1** and JetFoxy's branch `autoisf-3.2.1` – many thanks to JetFoxy!
 - Many thanks also to [ga-zelle](https://github.com/ga-zelle) (AutoISF) and [swissalpine](https://github.com/swissalpine)
   for their work, ideas and tests!
 - Goal: AutoISF stays **as close to the original as possible**.
 - No version expiry: this is not an official AAPS version, so the official version check is off.
   It would otherwise set max IOB to 0 some time after a new official release.
-- The version name shows the branch: `4.0.0-aisf3.2.1` (normal), `4.0.1-aisf3.2.1-dev`, `…-sport`.
+- The version name shows the branch: `4.0.1-aisf3.2.1` (normal), `4.0.1-aisf3.2.1-dev`, `4.0.0-aisf3.2.1-sport` (sport is still on 4.0.0).
 - All changes in detail: [CHANGELOG-autoISF.md](CHANGELOG-autoISF.md) (German)
 
 ## Branches – which one is for me?
 
 | Branch | What it is | For whom |
 |---|---|---|
-| ⭐ [`aaps4-autoisf`](https://github.com/blaqone/AAPS-autoISF/tree/aaps4-autoisf) | **Normal version – recommended.** AutoISF 3.2.1 on AAPS 4.0.0, as close to the original as possible. Only features that were tested. | **Everyone who wants to use AutoISF. Start here.** |
+| ⭐ [`aaps4-autoisf`](https://github.com/blaqone/AAPS-autoISF/tree/aaps4-autoisf) | **Normal version – recommended.** AutoISF 3.2.1 on AAPS 4.0.1, as close to the original as possible. Only features that were tested. | **Everyone who wants to use AutoISF. Start here.** |
 | [`aaps4-autoisf-dev`](https://github.com/blaqone/AAPS-autoISF/tree/aaps4-autoisf-dev) | **Test version.** On AAPS 4.0.1. The normal version plus features that are still being tested. Changes often. | Only for testers. |
 | [`aaps4-autoisf-sport`](https://github.com/blaqone/AAPS-autoISF/tree/aaps4-autoisf-sport) | **Sport version – my personal mode.** The normal version plus my changes for sport: steps from a Garmin watch for the activity monitor, SMB threshold, ketoacidosis protection. More will follow. | Mainly for me. Use it only if you know what these changes do. |
 
@@ -89,10 +89,10 @@ smoothed) are only in the dev version.*
 - steps from the phone or from a watch (Wear OS, Garmin with a watch face that sends steps):
   setting **"Steps from"** – Phone / Watch / Automatic (watch when it sent steps in the last 10
   minutes, else phone)
-- *dev version only:* phone steps are stored only when the monitor uses them, so the steps graph, the
+- phone steps are stored only when the monitor uses them, so the steps graph, the
   steps automation and Nightscout show the same steps the monitor works with
 - update straight from AutoISF 3.4.2.6 (AAPS 3.x) keeps the database
-- *dev version only:* the update also keeps the AutoISF history of 3.x (the values are copied into the
+- the update also keeps the AutoISF history of 3.x (the values are copied into the
   loop results), and the CGM correction and the days kept by the database cleanup are taken over
 - AutoISF values are stored in the loop result, no own database table
 
@@ -115,9 +115,9 @@ smoothed) are only in the dev version.*
 - example: the sensor always reads 30 mg/dL too low → offset +30
 - set in the xDrip source settings or in the AutoISF settings; it always applies and is also
   stored and uploaded (Nightscout)
-- *dev version only:* the offset has steps of 0.5, so the slider with +/- is shown and a negative
+- the offset has steps of 0.5, so the slider with +/- is shown and a negative
   offset can be set
-- *dev version only:* when slope or offset is changed, the values of the last 45 minutes (not before
+- when slope or offset is changed, the values of the last 45 minutes (not before
   the last sensor change) are corrected again, so there is no jump in the BG curve
 
 ### Scenes and automations
@@ -125,7 +125,7 @@ smoothed) are only in the dev version.*
   the old values come back automatically at the end
 - automation actions: enable/disable AutoISF, set acce weight, set iobTH
 - automation triggers: acce weight, iobTH (compatible with rules from AutoISF 3.2.1)
-- *dev version only:* iobTH and acce weight have their own icons in the automation list
+- iobTH and acce weight have their own icons in the automation list
 
 ### Display
 - BG age in seconds
@@ -143,8 +143,8 @@ smoothed) are only in the dev version.*
 - coloured BG dots every minute with a 1 minute CGM and UKF smoothing (display only)
 - graphs for the AutoISF factors and iobTH; iobTH can be drawn in an IOB graph, on the IOB axis; duISF
   is blue, so it is not mixed up with the green acISF
-- *dev version only:* in the IOB graph legend iobTH is named above IOB, as its line is the lid above IOB
-- *dev version only:* maintenance: the days kept by "Cleanup databases" are a setting again (7 to 93),
+- in the IOB graph legend iobTH is named above IOB, as its line is the lid above IOB
+- maintenance: the days kept by "Cleanup databases" are a setting again (7 to 93),
   as in AutoISF 3.2.1
 - German texts for everything this fork added
 
