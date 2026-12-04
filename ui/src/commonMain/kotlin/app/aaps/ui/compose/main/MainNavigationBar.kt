@@ -81,9 +81,8 @@ fun MainNavigationBar(
     ) {
         // Treatment action button (opens bottom sheet) — hidden on an unpaired client (its bolus/carbs
         // ride the Client-Control channel and would be dropped); always shown on a master.
+        // No badge: a count of the QuickWizard entries was shown here, and users did not want it.
         if (masterOrPairedClient && role.allows(ElementType.TREATMENT.role)) {
-            // AutoISF fork: no count of QuickWizard entries here. A number on a button reads as "something new
-            // to look at", but this one was a fixed count. Badges stay only where something needs attention.
             NavigationBarItem(
                 selected = false,
                 onClick = onTreatmentClick,
@@ -100,8 +99,8 @@ fun MainNavigationBar(
         }
 
         // Scenes/automation button — visible whenever scenes or automation items exist on a paired
-        // client (regardless of pump/loop/profile state). Gated items are visible inside the sheet, dimmed
-        // with reason. AutoISF fork: no count badge - it was a fixed number that looked like a notification.
+        // client (regardless of pump/loop/profile state). Items that cannot start now are shown inside
+        // the sheet, dimmed with the reason. No badge, for the same reason as Treatments.
         if (masterOrPairedClient && role.allows(ElementType.SCENE.role) && automationTotal > 0) {
             NavigationBarItem(
                 selected = false,
@@ -237,16 +236,12 @@ fun MainNavigationBar(
         if (loopActionAvailable) {
             NavigationBarItem(
                 selected = false,
-                // The badge is a constant "1": one suggestion is waiting. Spoken so it matches.
-                modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_available, 1)),
+                // A green dot: a suggestion is waiting. It used to be a "1", which counted nothing.
+                modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_attention)),
                 onClick = onLoopActionClick,
                 icon = {
                     BadgedBox(
-                        badge = {
-                            Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
-                                Text(text = "1")
-                            }
-                        }
+                        badge = { Badge(containerColor = AapsTheme.generalColors.statusNormal) }
                     ) {
                         Icon(
                             imageVector = Icons.Default.PlayCircle,
@@ -290,7 +285,7 @@ fun MainNavigationBar(
  *
  * None of the badges in this bar can be read by a screen reader. Material3's `NavigationBarItem`
  * wraps its whole icon slot in `clearAndSetSemantics {}` whenever a label is shown, and every item
- * here has a label, so the badge - the count, the progress, the dot - is dropped from the semantics
+ * here has a label, so the badge - the progress, the dot - is dropped from the semantics
  * tree before it ever reaches the user. A blind user heard "Objectives" with no idea why it was
  * there, and the quality badge beside the glucose source was silent in the same way even though
  * someone had already given it a description.
