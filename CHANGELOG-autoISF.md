@@ -1,9 +1,28 @@
-# Changelog: AAPS 4.0.0 + AutoISF 3.2.1
+# Changelog: AAPS 4 + AutoISF 3.2.1
 
 Testversion. Nur mit virtueller Pumpe oder im Open Loop testen.
 ⚠ = diese Änderung kann die Dosierung beeinflussen.
 
 ---
+
+## 2026-12-04 (44) – dev auf AAPS 4.0.1, Rückmeldungen von Gerhard (nur dev, im Test) ⚠
+
+- ⚠ **Basis jetzt AAPS 4.0.1** (vorher 4.0.0). Darin sind viele Fehlerkorrekturen von AAPS, u. a. für den
+  Loop, Nightscout, Pumpen und Einstellungen. Version: `4.0.1-aisf3.2.1-dev`.
+- **Neue Übersicht von 4.0.1:** Basal und Behandlungen stehen jetzt im BZ-Graph. Den IOB-Graph gibt es
+  nicht mehr fest, man wählt ihn wie COB selbst aus. Wer bisher den IOB-Graph hatte, bekommt ihn
+  automatisch als ersten Graph unter dem BZ. **iobTH** kann man in diesem IOB-Graph einschalten; wer iobTH
+  schon an hatte, bekommt IOB + iobTH. Die Linien der unteren Graphen sind etwas blasser (wie in 4.0.1).
+- **TBR-Chip:** neues Aussehen von 4.0.1 (Schatten für die abgelaufene Zeit), dazu wie bisher die
+  **Basalrate in IE/h**, bei einer TBR mit Prozent.
+- **AutoISF-Chip, SMB-Dreieck, Parabel und Szenen** sitzen im neuen Aufbau wie bisher.
+- **Kalibrierung (CGM-Korrektur):** die Einstellungen heißen wieder wie in AutoISF 3.2.1. Steigung und
+  Offset aus 3.x werden beim Update übernommen. Wer sie in dev schon gesetzt hatte, behält sie.
+- **Update von 3.x:** die AutoISF-Werte der alten Version (Tabelle AIV) werden in die Loop-Ergebnisse
+  übernommen, der AutoISF-Graph zeigt also auch die Zeit vor dem Update.
+- **Wartung:** wie viele Tage „Datenbank bereinigen“ behält, ist wieder einstellbar (7 bis 93 Tage, wie in
+  3.2.1). Der Wert aus 3.x wird übernommen.
+- Intern: die Grenzen von acce weight und iobTH stehen nur noch an einer Stelle.
 
 ## 2026-11-22 (43) – CGM-Korrektur: negativer Offset, kein Sprung nach einer Änderung (nur dev, im Test) ⚠
 
